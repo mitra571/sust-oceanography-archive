@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUST Oceanography Archive · Puja Mitra</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brandHome" title="Back to Overview">
+      <div class="brand-icon">🌊</div>
+      <div>
+        <div class="brand-title">SUST Oceanography Archive <span class="count-pill" style="margin-left:6px;font-weight:500;">Created by Puja Mitra</span></div>
+        <div class="brand-sub" id="statsBadge">Loading archive...</div>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search files, courses, or inside PDF/PPTX/DOCX content... (Press /)"
+        autocomplete="off"
+      />
+      <kbd class="kbd-hint">/</kbd>
+    </div>
+
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" id="btnPrecachePptx" title="Pre-convert all PPTX/PPT slides to PDF for instant viewing">
+        🎞️ <span id="pptxBtnLabel">Pre-cache Slides</span>
+      </button>
+      <button class="btn btn-ghost" id="btnFtsIndex" title="Index PDF/PPTX/DOCX contents for full-text search">
+        🧠 <span id="ftsBtnLabel">Index Content</span>
+      </button>
+      <button class="btn btn-ghost" id="btnCatalog" title="Browse Official Syllabus Catalog">
+        📘 Syllabi
+      </button>
+      <button class="btn btn-ghost" id="btnRescan" title="Rescan workspace files">
+        🔄 Rescan
+      </button>
+      <button class="btn btn-ghost" id="btnTheme" title="Toggle Dark/Light mode">
+        ☀️ Light
+      </button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="sidebar-section-title" style="margin-top:0;">Quick Hubs</div>
+      <nav class="semester-list" id="hubList" style="margin-bottom:10px;">
+        <button class="nav-item" data-hub="exam"><span class="nav-item-label">📝 Exam Prep</span></button>
+        <button class="nav-item" data-hub="books"><span class="nav-item-label">📚 Books &amp; Refs</span></button>
+        <button class="nav-item" data-hub="starred"><span class="nav-item-label">⭐ Starred &amp; Reviewed</span><span class="count-pill" id="starredCount">0</span></button>
+        <button class="nav-item" data-hub="duplicates"><span class="nav-item-label">🧹 Duplicates &amp; Cleanup</span></button>
+      </nav>
+
+      <div class="program-tabs" id="programTabs">
+        <button class="tab active" data-program="ALL">All</button>
+        <button class="tab" data-program="BSc">BSc</button>
+        <button class="tab" data-program="MSc">MSc</button>
+      </div>
+
+      <div class="sidebar-section-title">Semesters</div>
+      <nav class="semester-list" id="semesterList"></nav>
+
+      <div class="sidebar-section-title" id="courseSectionTitle" style="display:none;">
+        Folders &amp; Courses
+      </div>
+      <nav class="course-list" id="courseList"></nav>
+    </aside>
+
+    <main class="main-pane" id="mainPane">
+      <div class="main-inner" id="mainInner"></div>
+    </main>
+
+    <section class="preview-pane hidden" id="previewPane">
+      <div class="preview-header">
+        <div class="preview-title-wrap">
+          <div class="preview-filename" id="previewFilename">Preview</div>
+          <div class="preview-meta" id="previewMeta"></div>
+        </div>
+        <div class="preview-actions">
+          <button class="btn btn-sm btn-ghost" id="btnPreviewStar" title="Bookmark">☆</button>
+          <button class="btn btn-sm btn-ghost" id="btnPreviewReview" title="Mark Reviewed">○</button>
+          <a class="btn btn-sm btn-primary" id="btnDownload" href="#" download>⬇ Download</a>
+          <button class="btn btn-sm btn-ghost" id="btnPreviewRename" title="Rename file">✏️</button>
+          <button class="btn btn-sm btn-ghost" id="btnPreviewMove" title="Move file">↪</button>
+          <button class="btn btn-sm btn-ghost" id="btnPreviewDelete" title="Delete file">🗑️</button>
+          <button class="btn btn-sm btn-ghost" id="btnReveal" title="Show in Windows Explorer">📂</button>
+          <button class="btn btn-sm btn-ghost" id="btnClosePreview" title="Close Preview (Esc)">✕</button>
+        </div>
+      </div>
+      <div class="preview-body" id="previewBody"></div>
+    </section>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
